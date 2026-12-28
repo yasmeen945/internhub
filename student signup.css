@@ -1,0 +1,518 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8faff;
+    color: #102653;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.navbar {
+    width: 100%;
+    height: 70px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 45px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#darkModeBtn {
+    width: 100px;
+    height: 40px;
+    background-color: white;
+    color: #102653;
+    border: 1px solid #999;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logo {
+    width: 25%;
+}
+
+.logo img {
+    width: 100px;
+    height: auto;
+    display: block;
+}
+
+
+
+.nav-links {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #17408b;
+}
+
+
+
+.nav-buttons {
+    width: 25%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-btn {
+    height: 40px;
+    padding: 0 25px;
+    border-radius: 7px;
+    border: 1px solid #17408b;
+    background-color: white;
+    color: #17408b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: #17408b;
+    color: white;
+}
+
+
+
+.signup-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background-color: #f8faff;
+}
+
+
+
+
+.signup-box {
+    width: 100%;
+    max-width: 470px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 35px 40px;
+    box-shadow: 0 5px 20px rgba(16, 38, 83, 0.10);
+    border: 1px solid #e2e8f0;
+}
+
+
+
+.signup-box h1 {
+    text-align: center;
+    color: #102653;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+
+
+.subtitle {
+    text-align: center;
+    color: #667085;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+
+
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+
+
+.form-group label {
+    display: block;
+    color: #1f2937;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+
+
+.form-group input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    color: #102653;
+    font-size: 12px;
+    background-color: white;
+}
+
+.form-group input:focus {
+    border-color: #246dd3;
+    box-shadow: 0 0 0 2px rgba(36, 109, 211, 0.08);
+}
+
+.form-group input::placeholder {
+    color: #9aa4b2;
+}
+
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 40px;
+}
+
+
+
+.eye {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+
+
+.signup-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 6px;
+    background-color: #123b82;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background-color: #0d2d68;
+}
+
+
+
+
+.login-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.login-text a {
+    color: #174ea6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-text a:hover {
+    color: #f47721;
+}
+
+
+.footer {
+    width: 100%;
+    background-color: #0b2558;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+}
+
+.footer p {
+    color: #dce6f7;
+    font-size: 11px;
+}
+
+
+
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    .logo {
+        width: 25%;
+    }
+    .logo img {
+        width: 85px;
+    }
+    .nav-links {
+        width: 55%;
+        gap: 12px;
+    }
+    .nav-links a {
+        font-size: 10px;
+    }
+    .nav-buttons {
+        width: 20%;
+    }
+    .login-btn {
+        padding: 0 12px;
+        font-size: 11px;
+    }
+    .signup-box {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .navbar {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+    .logo {
+        width: 50%;
+    }
+    .nav-links {
+        width: 50%;
+        justify-content: flex-end;
+    }
+    .nav-links a {
+        display: none;
+    }
+    .nav-buttons {
+        width: 100%;
+        justify-content: center;
+        margin-top: 12px;
+    }
+    .signup-section {
+        padding: 30px 15px;
+    }
+    .signup-box {
+        padding: 28px 20px;
+    }
+    .signup-box h1 {
+        font-size: 20px;
+    }
+}
+.form-group select{width:100%;padding:13px 14px;border:1px solid #cfd8e8;border-radius:10px;font-size:15px;background:#fff;color:#102653}
+.test-note{display:block;margin-top:8px;color:#246dd3;font-size:13px}
+
+.form-group input[type="file"]{padding:10px;background:#f8fafc}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skill-chips span{background:#e8f0fe;color:#246dd3;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:600}
+
+.form-error{color:#d93025;font-size:14px;margin:8px 0;min-height:18px}
+
+
+/* ===== البار فوق ثابت ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-buttons {
+    gap: 10px;
+    align-items: center;
+}
+
+/* ===== الدارك موود ===== */
+body.dark {
+    background: #101827;
+}
+
+body.dark .navbar {
+    background: #172235;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .nav-links a {
+    color: #dce6f7;
+}
+
+body.dark .nav-links a:hover {
+    color: #ffffff;
+}
+
+body.dark .login-btn {
+    background: transparent;
+    border-color: #2a3b57;
+    color: #cbd5e1;
+}
+
+body.dark .login-btn:hover {
+    background: #17408b;
+    border-color: #17408b;
+    color: #ffffff;
+}
+
+body.dark #darkModeBtn {
+    background: #101827;
+    color: #ffffff;
+    border: 1px solid #2a3b57;
+}
+
+body.dark .signup-section {
+    background: #101827;
+}
+
+body.dark .signup-box {
+    background: #172235;
+    border-color: #24344d;
+    box-shadow: none;
+}
+
+body.dark .signup-box h1 {
+    color: #ffffff;
+}
+
+body.dark .subtitle {
+    color: #9fb0cc;
+}
+
+body.dark .form-group label {
+    color: #dce6f7;
+}
+
+body.dark .form-group input,
+body.dark .form-group select {
+    background: #101827;
+    color: #ffffff;
+    border-color: #2a3b57;
+}
+
+body.dark .form-group input::placeholder {
+    color: #7d8aa0;
+}
+
+body.dark .form-group select option {
+    background: #101827;
+    color: #ffffff;
+}
+
+body.dark .form-group input[type="file"] {
+    background: #101827;
+    color: #dce6f7;
+}
+
+body.dark .test-note {
+    color: #77afe4;
+}
+
+body.dark .login-text {
+    color: #9fb0cc;
+}
+
+body.dark .login-text a {
+    color: #77afe4;
+}
+
+body.dark .eye {
+    color: #9fb0cc;
+}
+
+body.dark .skill-chips span {
+    background: #22365a;
+    color: #9cc4ff;
+}
+
+#darkModeBtn {
+    width: auto;
+    min-width: 100px;
+    padding: 0 14px;
+}
+
+/* ===== رفع الـ CV ===== */
+.file-input {
+    display: none;
+}
+
+.form-group label.file-drop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 42px;
+    margin-bottom: 0;
+    padding: 0 8px 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-group label.file-drop:hover {
+    border-color: #246dd3;
+}
+
+.file-drop-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: #9aa4b2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-drop-btn {
+    flex-shrink: 0;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: #123b82;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.form-group label.file-drop.has-file {
+    border-color: #246dd3;
+}
+
+.form-group label.file-drop.has-file .file-drop-text {
+    color: #102653;
+    font-weight: 600;
+}
+
+body.dark .form-group label.file-drop {
+    background-color: #101827;
+    border-color: #2a3b57;
+}
+
+body.dark .form-group label.file-drop:hover,
+body.dark .form-group label.file-drop.has-file {
+    border-color: #246dd3;
+}
+
+body.dark .file-drop-text {
+    color: #7d8aa0;
+}
+
+body.dark .form-group label.file-drop.has-file .file-drop-text {
+    color: #ffffff;
+}

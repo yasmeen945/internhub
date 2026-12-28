@@ -1,0 +1,172 @@
+/* ===== أدوات مشتركة: توست + رسائل التحقق + جرس الإشعارات =====
+   بيتحمّل قبل ملفات الستايل بتاعة كل صفحة، فأي ستايل خاص بالصفحة بيكسب. */
+
+/* --- التوست --- */
+.ih-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    background: #102653;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 9px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 9999;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.ih-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.ih-toast.error { background: #b3261e; }
+.ih-toast.ok { background: #0f7a4d; }
+
+/* --- رسائل التحقق --- */
+.invalid {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 11.5px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* --- جرس الإشعارات (لصفحات مفيهاش ستايل الجرس) --- */
+.notification-wrap { position: relative; }
+
+.notification {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    border: none;
+    font-size: 15px;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f47721;
+}
+
+.notif-panel {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 320px;
+    max-width: 92vw;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(16, 38, 83, 0.18);
+    padding: 6px 0 0;
+    display: none;
+    z-index: 200;
+    text-align: left;
+}
+
+html[dir="rtl"] .notif-panel { right: auto; left: 0; text-align: right; }
+.notif-panel.open { display: block; }
+
+.notif-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px 10px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.notif-head strong { font-size: 12.5px; color: #102653; }
+
+.notif-head button {
+    border: none;
+    background: none;
+    color: #17408b;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.notif-list { max-height: 320px; overflow-y: auto; }
+
+.notif-item {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f5f7fb;
+    position: relative;
+    cursor: pointer;
+}
+
+.notif-item:last-child { border-bottom: none; }
+.notif-item.unread { background: #f7faff; }
+
+.notif-ico {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.notif-ico.blue { background: #e8f0ff; }
+.notif-ico.orange { background: #fff0e0; }
+.notif-ico.red { background: #fdecec; }
+.notif-ico.green { background: #e7f7ee; }
+
+.notif-text p { font-size: 11.5px; color: #33445e; line-height: 1.5; margin-bottom: 3px; padding-right: 10px; }
+.notif-text p b { color: #102653; }
+.notif-text span { font-size: 10px; color: #94a3b8; }
+
+.notif-foot {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #17408b;
+    text-decoration: none;
+    border-top: 1px solid #f0f2f5;
+}
+
+body.dark .notification { background: #172235; box-shadow: none; }
+body.dark .notif-panel { background: #172235; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+body.dark .notif-head { border-bottom-color: #24344d; }
+body.dark .notif-head strong { color: #fff; }
+body.dark .notif-item { border-bottom-color: #22304a; }
+body.dark .notif-item.unread { background: #1d2c45; }
+body.dark .notif-text p { color: #cbd5e1; }
+body.dark .notif-text p b { color: #fff; }
+body.dark .notif-foot { border-top-color: #24344d; color: #9cc4ff; }
+body.dark .notif-head button { color: #9cc4ff; }
+body.dark .notif-text span { color: #8296b3; }
+
+/* --- أزرار كروت التدريبات: التفاصيل = أبيض، التقديم = كحلي --- */
+.card-actions .view-details { background: #fff; color: #123b82; }
+.card-actions .apply-now { background: #123b82; color: #fff; border-color: #123b82; }
+.card-actions .apply-now.applied { background: #0f7a4d; border-color: #0f7a4d; color: #fff; cursor: default; }
+body.dark .card-actions .view-details { background: #101827; color: #fff; border-color: #24344d; }
+body.dark .card-actions .apply-now { background: #17408b; border-color: #17408b; color: #fff; }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="student dashboard.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="student pages.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="student dashboard.html"><img src="logo.png" alt="InternHub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student dashboard.html" data-page="student dashboard.html"><span>▣</span>Dashboard</a>
+                <a href="internships.html" data-page="internships.html"><span>▤</span>Internships</a>
+                <a href="skill-test.html" data-page="skill-test.html"><span>🧪</span>Skill Test</a>
+                <a href="student tasks.html" data-page="student tasks.html"><span>🧩</span>My Tasks</a>
+                <a href="student portfolio.html" data-page="student portfolio.html"><span>🗂</span>Portfolio</a>
+                <a href="student applications.html" data-page="student applications.html"><span>✓</span>Applications</a>
+                <a href="saved.html" data-page="saved.html"><span>♡</span>Saved</a>
+                <a href="student skill gap.html" data-page="student skill gap.html"><span>▥</span>Skill Gap</a>
+                <a href="student profile.html" data-page="student profile.html"><span>♙</span>Profile</a>
+                <a href="student settings.html" data-page="student settings.html"><span>⚙</span>Settings</a>
+                <a href="#" id="logoutBtn"><span>↪</span>Log Out</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="page-title">Student Dashboard</p>
+                </div>
+
+                <div class="student-info">
+                    <div class="student-avatar">Y</div>
+                    <div>
+                        <h4>Yasmeen</h4>
+                        <p>Student</p>
+                    </div>
+                    <button id="darkModeBtn">🌙 Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <div>
+                    <h1 id="welcomeTitle">Welcome back, Yasmeen! 👋</h1>
+                    <p>Here's what's happening with your profile today.</p>
+                </div>
+
+            </section>
+
+            <section class="stats-cards">
+
+                <div class="dashboard-card">
+                    <div class="card-icon blue">💼</div>
+                    <div>
+                        <p>Recommended Internships</p>
+                        <h2 id="statInternships">12</h2>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon purple">📄</div>
+                    <div>
+                        <p>Applications Sent</p>
+                        <h2 id="statApps">0</h2>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon orange">✓</div>
+                    <div class="completion">
+                        <p>Profile Completion</p>
+                        <h2>72%</h2>
+                        <div class="progress"><div class="progress-bar" style="width:72%"></div></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="content-card">
+
+                    <div class="content-header">
+                        <h2>Top Match for You</h2>
+                        <a href="internships.html">View All</a>
+                    </div>
+
+                    <div class="internship-item">
+                        <div class="company-small-logo">TN</div>
+                        <div class="internship-info">
+                            <h3>Frontend Developer Intern</h3>
+                            <p>TechNova • Remote</p>
+                            <span>92% Match</span>
+                        </div>
+                        <button class="view-btn" type="button" data-job="Frontend Developer Intern">View Details</button>
+                    </div>
+
+                    <div class="internship-item">
+                        <div class="company-small-logo">CC</div>
+                        <div class="internship-info">
+                            <h3>Web Developer Intern</h3>
+                            <p>CodeCraft • Cairo</p>
+                            <span>88% Match</span>
+                        </div>
+                        <button class="view-btn" type="button" data-job="Web Developer Intern">View Details</button>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="content-header">
+                        <h2>Recent Applications</h2>
+                        <a href="student applications.html">View All</a>
+                    </div>
+
+                    <div id="recentApps"></div>
+
+                </div>
+
+            </section>
+
+            <section class="content-card cv-card">
+
+                <div class="content-header">
+                    <h2>My CV</h2>
+                </div>
+
+                <div class="cv-row">
+                    <div>
+                        <p class="khotwa-note" id="cvInfo">No CV uploaded yet. Upload one to fill your skills automatically.</p>
+                        <div class="skill-chips" id="cvSkills"></div>
+                    </div>
+                    <label class="task-btn cv-upload">Upload CV (PDF)
+                        <input type="file" id="cvFile" accept=".pdf,application/pdf" hidden>
+                    </label>
+                </div>
+
+            </section>
+
+            <section class="dashboard-grid khotwa-grid">
+
+                <div class="content-card">
+
+                    <div class="content-header">
+                        <h2>Recommended Tasks</h2>
+                        <a href="student tasks.html">View All</a>
+                    </div>
+
+                    <p class="khotwa-note" id="levelNote">Your level: <b>Not tested yet</b></p>
+
+                    <div id="recTasks"></div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="content-header">
+                        <h2>My Portfolio &amp; Certificates</h2>
+                        <a href="student portfolio.html">View All</a>
+                    </div>
+
+                    <div id="recentPortfolio"></div>
+
+                    <p class="khotwa-note">Verified skills raise your Match % on internships.</p>
+
+                </div>
+
+            </section>
+
+            <div class="modal" id="jobModal" hidden>
+                <div class="modal-box">
+                    <button class="modal-close" type="button" id="jobClose">×</button>
+                    <h3 id="jobTitle"></h3>
+                    <p class="modal-meta" id="jobMeta"></p>
+                    <p class="modal-text" id="jobDesc"></p>
+                    <div class="modal-actions">
+                        <button class="btn-ghost" type="button" id="jobCancel">Close</button>
+                        <button class="btn-primary" type="button" id="jobApply">Apply now</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="student data.js"></script>
+    <script src="student dashboard.js"></script>
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

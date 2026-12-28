@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="student dashboard.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="student pages.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="student dashboard.html"><img src="logo.png" alt="InternHub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student dashboard.html" data-page="student dashboard.html"><span>▣</span>Dashboard</a>
+                <a href="internships.html" data-page="internships.html"><span>▤</span>Internships</a>
+                <a href="skill-test.html" data-page="skill-test.html"><span>🧪</span>Skill Test</a>
+                <a href="student tasks.html" data-page="student tasks.html"><span>🧩</span>My Tasks</a>
+                <a href="student portfolio.html" data-page="student portfolio.html"><span>🗂</span>Portfolio</a>
+                <a href="student applications.html" data-page="student applications.html"><span>✓</span>Applications</a>
+                <a href="saved.html" data-page="saved.html"><span>♡</span>Saved</a>
+                <a href="student skill gap.html" data-page="student skill gap.html"><span>▥</span>Skill Gap</a>
+                <a href="student profile.html" data-page="student profile.html"><span>♙</span>Profile</a>
+                <a href="student settings.html" data-page="student settings.html"><span>⚙</span>Settings</a>
+                <a href="#" id="logoutBtn"><span>↪</span>Log Out</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="page-title">My Tasks</p>
+                </div>
+
+                <div class="student-info">
+                    <div class="student-avatar">Y</div>
+                    <div>
+                        <h4>Yasmeen</h4>
+                        <p>Student</p>
+                    </div>
+                    <button id="darkModeBtn">🌙 Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p class="panel-sub" id="taskSummary">Loading...</p>
+                    </div>
+                    <a class="btn-ghost" href="skill-test.html">Retake skill test</a>
+                </div>
+
+                <div class="tabs" id="taskTabs">
+                    <button class="tab active" type="button" data-filter="All">All</button>
+                    <button class="tab" type="button" data-filter="Available">Available</button>
+                    <button class="tab" type="button" data-filter="In Progress">In Progress</button>
+                    <button class="tab" type="button" data-filter="Completed">Completed</button>
+                </div>
+
+                <div id="taskList"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="student data.js"></script>
+    <script src="student tasks.js"></script>
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

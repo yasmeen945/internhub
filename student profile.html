@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="student dashboard.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="student pages.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="student dashboard.html"><img src="logo.png" alt="InternHub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student dashboard.html" data-page="student dashboard.html"><span>▣</span>Dashboard</a>
+                <a href="internships.html" data-page="internships.html"><span>▤</span>Internships</a>
+                <a href="skill-test.html" data-page="skill-test.html"><span>🧪</span>Skill Test</a>
+                <a href="student tasks.html" data-page="student tasks.html"><span>🧩</span>My Tasks</a>
+                <a href="student portfolio.html" data-page="student portfolio.html"><span>🗂</span>Portfolio</a>
+                <a href="student applications.html" data-page="student applications.html"><span>✓</span>Applications</a>
+                <a href="saved.html" data-page="saved.html"><span>♡</span>Saved</a>
+                <a href="student skill gap.html" data-page="student skill gap.html"><span>▥</span>Skill Gap</a>
+                <a href="student profile.html" data-page="student profile.html"><span>♙</span>Profile</a>
+                <a href="student settings.html" data-page="student settings.html"><span>⚙</span>Settings</a>
+                <a href="#" id="logoutBtn"><span>↪</span>Log Out</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="page-title">Profile</p>
+                </div>
+
+                <div class="student-info">
+                    <div class="student-avatar">Y</div>
+                    <div>
+                        <h4>Yasmeen</h4>
+                        <p>Student</p>
+                    </div>
+                    <button id="darkModeBtn">🌙 Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>My Profile</h2>
+                        <p class="panel-sub">This is what companies see when they open your application.</p>
+                    </div>
+                    <div>
+                        <span class="badge ongoing" id="completionBadge">Profile 72% complete</span>
+                    </div>
+                </div>
+
+                <div class="pf-progress"><i style="width:72%"></i></div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialization">Specialization</label>
+                        <select id="specialization">
+                            <option value="Frontend">Frontend</option>
+                            <option value="Backend">Backend</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="university">University</label>
+                        <input type="text" id="university" placeholder="e.g. Cairo University">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="e.g. Cairo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="skills">Skills (separated by comma)</label>
+                        <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, Figma">
+                        <span class="hint">These skills are compared with internships on the Skill Gap page.</span>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="bio">About me</label>
+                        <textarea id="bio" placeholder="Two lines about what you study and what you want to work on."></textarea>
+                    </div>
+
+                </div>
+
+                <p class="error-text" id="profileError"></p>
+
+                <div class="form-actions">
+                    <button class="btn-primary" type="button" id="saveProfile">Save changes</button>
+                    <a class="btn-ghost" href="student portfolio.html">Manage portfolio</a>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="student data.js"></script>
+    <script src="student profile.js"></script>
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

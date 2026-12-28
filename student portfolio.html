@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="student dashboard.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="student pages.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="student dashboard.html"><img src="logo.png" alt="InternHub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student dashboard.html" data-page="student dashboard.html"><span>▣</span>Dashboard</a>
+                <a href="internships.html" data-page="internships.html"><span>▤</span>Internships</a>
+                <a href="skill-test.html" data-page="skill-test.html"><span>🧪</span>Skill Test</a>
+                <a href="student tasks.html" data-page="student tasks.html"><span>🧩</span>My Tasks</a>
+                <a href="student portfolio.html" data-page="student portfolio.html"><span>🗂</span>Portfolio</a>
+                <a href="student applications.html" data-page="student applications.html"><span>✓</span>Applications</a>
+                <a href="saved.html" data-page="saved.html"><span>♡</span>Saved</a>
+                <a href="student skill gap.html" data-page="student skill gap.html"><span>▥</span>Skill Gap</a>
+                <a href="student profile.html" data-page="student profile.html"><span>♙</span>Profile</a>
+                <a href="student settings.html" data-page="student settings.html"><span>⚙</span>Settings</a>
+                <a href="#" id="logoutBtn"><span>↪</span>Log Out</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="page-title">Portfolio</p>
+                </div>
+
+                <div class="student-info">
+                    <div class="student-avatar">Y</div>
+                    <div>
+                        <h4>Yasmeen</h4>
+                        <p>Student</p>
+                    </div>
+                    <button id="darkModeBtn">🌙 Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>My Portfolio</h2>
+                        <p class="panel-sub">Certificates you earn from tasks, plus projects you add yourself.</p>
+                    </div>
+                    <button class="btn-primary" type="button" id="addProjectBtn">+ Add Project</button>
+                </div>
+
+                <div class="pf-grid" id="pfGrid"></div>
+
+            </section>
+
+            <div class="modal" id="projectModal" hidden>
+                <div class="modal-box">
+                    <button class="modal-close" type="button" id="closeProject">×</button>
+                    <h3>Add a project</h3>
+                    <p class="modal-meta">Projects show on your profile and help companies see your work.</p>
+                    <div class="form-group">
+                        <label for="pTitle">Project title</label>
+                        <input type="text" id="pTitle" placeholder="e.g. Restaurant landing page">
+                    </div>
+                    <div class="form-group" style="margin-top:14px">
+                        <label for="pLink">Link (optional)</label>
+                        <input type="text" id="pLink" placeholder="https://github.com/...">
+                    </div>
+                    <div class="form-group" style="margin-top:14px">
+                        <label for="pAbout">About the project</label>
+                        <textarea id="pAbout" placeholder="What did you build and what did you use?"></textarea>
+                    </div>
+                    <p class="error-text" id="pError"></p>
+                    <div class="modal-actions">
+                        <button class="btn-ghost" type="button" id="cancelProject">Cancel</button>
+                        <button class="btn-primary" type="button" id="saveProject">Save project</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="student data.js"></script>
+    <script src="student portfolio.js"></script>
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>
