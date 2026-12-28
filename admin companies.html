@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Companies - InternHub Admin</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="admin dashboard.css">
+    <link rel="stylesheet" href="admin students.css">
+    <link rel="stylesheet" href="admin companies.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin dashboard.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html" class="active">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html">
+                <span>📈</span> Statistics
+            </a>
+
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="admin settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Manage companies,</p>
+                <h1>Companies</h1>
+            </div>
+
+            <div class="admin-profile">
+                <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <div class="notification-wrap">
+
+                    <div class="notification" id="notifBtn"> 🔔
+                        <span class="notification-dot" id="notifDot"></span>
+                    </div>
+
+                </div>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===== Stat cards ===== -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🏢</div>
+                <div>
+                    <p>Total Companies</p>
+                    <h2 id="statTotal">0</h2>
+                    <span class="growth">Registered accounts</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div>
+                    <p>Active</p>
+                    <h2 id="statActive">0</h2>
+                    <span class="growth">Posting internships</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="statPending">0</h2>
+                    <span class="growth">Waiting for approval</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🚫</div>
+                <div>
+                    <p>Suspended</p>
+                    <h2 id="statSuspended">0</h2>
+                    <span class="growth">Hidden from students</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>All Companies</h2>
+                    <p>Search, filter and manage company accounts</p>
+                </div>
+            </div>
+
+            <div class="page-tools">
+
+                <div class="search-box">
+                    <span class="search-ico">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by company name...">
+                </div>
+
+                <select class="filter-select" id="sectorFilter">
+                    <option value="all">All sectors</option>
+                    <option value="Software">Software</option>
+                    <option value="Technology">Technology</option>
+                    <option value="E-commerce">E-commerce</option>
+                    <option value="Telecom">Telecom</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Design">Design</option>
+                </select>
+
+                <select class="filter-select" id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Suspended">Suspended</option>
+                </select>
+
+                <button class="btn-export" id="exportBtn">⬇ Export CSV</button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="students-table">
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Sector</th>
+                            <th>Location</th>
+                            <th>Internships</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="companiesBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note" id="tableNote"></p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===== Company modal ===== -->
+    <div class="modal-overlay" id="companyModal">
+        <div class="modal-box">
+
+            <h3 id="modalName">Company</h3>
+            <p class="modal-sub" id="modalSector">Sector</p>
+
+            <div class="modal-row"><span>Location</span><strong id="modalLocation">-</strong></div>
+            <div class="modal-row"><span>Internships posted</span><strong id="modalInternships">-</strong></div>
+            <div class="modal-row"><span>Status</span><strong id="modalStatus">-</strong></div>
+
+            <div class="modal-actions">
+                <button class="modal-btn reject" id="modalToggle">Suspend company</button>
+            </div>
+
+            <button class="modal-close" id="modalClose">Close</button>
+
+        </div>
+    </div>
+
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="notifications-widget.js"></script>
+    <script src="admin companies.js"></script>
+
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

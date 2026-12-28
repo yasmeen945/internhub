@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="admin dashboard.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="active">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html">
+                <span>📈</span> Statistics
+            </a>
+            <a href="sector1.html">
+                  <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="admin settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+           <a href="#" id="logoutBtn">
+             <span>↪</span>Log Out
+                </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Welcome back,</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+
+            <div class="admin-profile">
+                    <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <div class="notification-wrap">
+
+                    <div class="notification" id="notifBtn"> 🔔
+                        <span class="notification-dot" id="notifDot"></span>
+                    </div>
+
+                    <div class="notif-panel" id="notifPanel">
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+                            <button type="button" id="markAllRead">Mark all as read</button>
+                        </div>
+
+                        <div class="notif-list" id="notifList">
+
+                            <div class="notif-item unread">
+                                <div class="notif-ico blue">👨‍🎓</div>
+                                <div class="notif-text">
+                                    <p><b>Mohamed Ali</b> created a student account</p>
+                                    <span>5 minutes ago</span>
+                                </div>
+                            </div>
+
+                            <div class="notif-item unread">
+                                <div class="notif-ico orange">💼</div>
+                                <div class="notif-text">
+                                    <p><b>TechNova</b> posted a new internship waiting for approval</p>
+                                    <span>25 minutes ago</span>
+                                </div>
+                            </div>
+
+                            <div class="notif-item unread">
+                                <div class="notif-ico red">⚠️</div>
+                                <div class="notif-text">
+                                    <p>New report from <b>Unknown company</b></p>
+                                    <span>1 hour ago</span>
+                                </div>
+                            </div>
+
+                            <div class="notif-item">
+                                <div class="notif-ico green">✅</div>
+                                <div class="notif-text">
+                                    <p><b>DesignHub</b> submitted a task for review</p>
+                                    <span>Yesterday</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <a class="notif-foot" href="notifications.html">View all notifications</a>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card"> <div class="stat-icon blue"> 👨‍🎓
+                </div>
+
+                <div>
+                    <p>Total Students</p>
+                    <h2>12</h2>
+                    <span class="growth">+2 this month</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card"> <div class="stat-icon orange"> 🏢
+                </div>
+
+                <div>
+                    <p>Total Companies</p>
+                    <h2>15</h2>
+                    <span class="growth">+1 this month</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green"> 💼 </div>
+
+                <div>
+                    <p>Active Internships</p>
+                    <h2>66</h2>
+                    <span class="growth">+5 this month</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">📝</div>
+
+                <div>
+                    <p>Total Applications</p>
+                    <h2>57</h2>
+                    <span class="growth">+9 this month</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card"> <div class="card-header">
+
+                    <div>
+                        <h2>Pending Internship Approvals</h2>
+                        <p>Internships waiting for admin review</p>
+                    </div>
+
+                    <a href="admin internships.html">View All →</a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Internship</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>TechNova</td>
+                                <td>Frontend Developer</td>
+                                <td>Aug 18, 2026</td>
+                                <td>
+                                    <span class="status pending">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="review-btn">Review</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>DevWave</td>
+                                <td>React Developer</td>
+                                <td>Aug 17, 2026</td>
+                                <td>
+                                    <span class="status pending">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="review-btn">Review</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>CodeCraft</td>
+                                <td>Web Developer</td>
+                                <td>Aug 16, 2026</td>
+                                <td>
+                                    <span class="status pending">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="review-btn">Review</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card reports-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Recent Reports</h2>
+                        <p>Latest reported content</p>
+                    </div>
+
+                    <a href="admin reports.html">View All →</a>
+
+                </div><div class="report">
+
+                    <div class="report-icon">⚠️</div>
+
+                    <div class="report-content">
+                        <strong>Internship Report</strong>
+                        <p>TechNova internship</p>
+                    </div>
+
+                    <span class="status reported">Review</span>
+
+                </div>
+
+
+                <div class="report">
+
+                    <div class="report-icon">⚠️</div>
+
+                    <div class="report-content">
+                        <strong>Company Report</strong>
+                        <p>Unknown company</p>
+                    </div>
+
+                    <span class="status reported">Review</span>
+
+                </div>
+
+
+                <div class="report">
+
+                    <div class="report-icon">⚠️</div>
+
+                    <div class="report-content">
+                        <strong>Internship Report</strong>
+                        <p>Web Developer Intern</p>
+                    </div>
+
+                    <span class="status reported">Review</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-card recent-users">
+
+            <div class="card-header"><div>
+                    <h2>Recent Users</h2>
+                    <p>Recently registered students and companies</p>
+                </div>
+
+                <div class="header-links">
+                    <a href="admin students.html">Students →</a>
+                    <a href="admin companies.html">Companies →</a>
+                </div>
+
+            </div>
+
+
+            <div class="users-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Email</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <div class="user">
+                                    <div class="user-avatar">M</div>
+                                    <strong>Mohamed Ali</strong>
+                                </div>
+                            </td>
+                            <td>Student</td>
+                            <td>Mohamed@email.com</td>
+                            <td>Today</td>
+                            <td>
+                                <span class="status active-status">Active</span>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="user"> <div class="user-avatar">S</div>
+                                    <strong>Sarah Ahmed</strong>
+                                </div>
+                            </td>
+
+                            <td>Student</td>
+                            <td>sarah@email.com</td>
+                            <td>Yesterday</td>
+                            <td>
+                                <span class="status active-status">Active
+                                </span>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="user">
+                                    <div class="user-avatar company-avatar">T</div>
+                                    <strong>TechNova</strong>
+                                </div>
+                            </td>
+
+                            <td>Company</td>
+                            <td>hr@technova.com</td>
+                            <td>Aug 17</td>
+                            <td>
+                                <span class="status active-status">Active</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    <section class="dashboard-card recent-users">
+            <div class="card-header"><div>
+                <h2>Pending Task Approvals</h2>
+                <p>Tasks posted by companies waiting for review</p>
+            </div>
+
+            <a href="admin tasks.html">View All →</a>
+
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Company</th><th>Task</th><th>Difficulty</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>TechNova</td><td>Build a Landing Page</td><td>Intermediate</td><td><span class="status pending">Pending</span></td><td><button class="review-btn">Review</button></td></tr>
+                        <tr><td>DesignHub</td><td>Design a Mobile Login Screen</td><td>Beginner</td><td><span class="status pending">Pending</span></td><td><button class="review-btn">Review</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Review modal ===== -->
+    <div class="review-overlay" id="reviewModal">
+        <div class="review-box">
+
+            <h3 id="rvTitle">Review</h3>
+            <p class="review-sub" id="rvSub">-</p>
+
+            <div class="review-row"><span id="rvLabel3">Date</span><strong id="rvValue3">-</strong></div>
+            <div class="review-row"><span>Status</span><strong id="rvStatus">Pending</strong></div>
+
+            <div class="review-actions">
+                <button class="rv-btn approve" id="rvApprove">Approve</button>
+                <button class="rv-btn reject" id="rvReject">Reject</button>
+            </div>
+
+            <button class="review-close" id="rvClose">Close</button>
+
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="admin dashboard.JS"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

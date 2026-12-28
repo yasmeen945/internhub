@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tasks - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="company dashboard.css">
+    <style>
+        .d-sub{color:#718096;font-size:13px;margin:-6px 0 4px}
+        .d-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:6px 0 4px}
+        .d-grid div{background:#f5f7fc;border-radius:10px;padding:10px 12px}
+        .d-grid span{display:block;font-size:11px;color:#718096;margin-bottom:4px}
+        .d-grid strong{font-size:14px;color:#102653}
+        .d-label{display:block;font-size:12px;color:#718096;margin-top:6px}
+        .d-text{font-size:13px;line-height:1.6;color:#102653;margin:4px 0 0}
+        body.dark .d-grid div{background:#101827}
+        body.dark .d-grid strong{color:#fff}
+        body.dark .d-sub,body.dark .d-label{color:#9fb0cc}
+        body.dark .d-text{color:#e8eefc}
+    </style>
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="company dashboard.html"><span>📊</span> Dashboard</a>
+
+                <a href="company internships.html"><span>💼</span> Internships</a>
+
+                <a href="company applicants.html"><span>👥</span> Applicants</a>
+
+                <a href="company tasks.html" class="active"><span>📝</span> Tasks</a>
+
+                <a href="company profile.html"><span>🏢</span> Company Profile</a>
+
+                <a href="sector1.html"><span>🏠</span> Home</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="company settings.html" class="active"><span>⚙️</span> Settings</a>
+
+                <a href="#" id="logoutBtn"><span>↪</span> Log Out</a>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <h1>Tasks</h1>
+                    <p class="page-sub">Review student work and manage the tasks you posted.</p>
+                </div>
+
+                <div class="company-user">
+                    <div class="user-icon">🏢</div>
+                    <div>
+                        <strong>TechNova Inc.</strong>
+                        <small>Company Account</small>
+                    </div>
+                    <button class="post-btn" id="postTaskBtn" style="margin-right:10px">+ Post Task</button>
+                    <button id="darkModeBtn">Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <section class="dashboard-card internships-table">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Task Submissions</h3>
+                        <p>Review student work, rate it, and discover talent</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Task</th><th>Student</th><th>Level</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="submissionsBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="dashboard-card internships-table">
+
+                <div class="card-header">
+                    <div>
+                        <h3>My Posted Tasks</h3>
+                        <p>Tasks you posted for students (they appear after admin approval)</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Task</th><th>Level</th><th>Status</th><th>Posted</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="tasksBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <div class="modal" id="rateModal" hidden>
+                <form class="modal-box" id="rateForm">
+                    <h3>Rate submission</h3>
+                    <p class="d-sub" id="rateSub">-</p>
+                    <span class="d-label">Your score</span>
+                    <div class="stars" id="starRow">
+                        <span class="star" data-v="1">★</span>
+                        <span class="star" data-v="2">★</span>
+                        <span class="star" data-v="3">★</span>
+                        <span class="star" data-v="4">★</span>
+                        <span class="star" data-v="5">★</span>
+                    </div>
+                    <label class="d-label" for="rateNote">Comment (optional)</label>
+                    <textarea id="rateNote" style="width:100%;min-height:80px;border:1px solid #e3e8f2;border-radius:8px;padding:10px;font-family:inherit;font-size:13px;margin-top:6px"></textarea>
+                    <p class="form-error" id="rateError"></p>
+                    <div class="modal-actions">
+                        <button type="button" class="cancel-btn" id="cancelRate">Cancel</button>
+                        <button type="submit" class="save-btn">Save rating</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="modal" id="postTaskModal" hidden>
+                <form class="modal-box" id="postTaskForm">
+                    <h3>Post Task</h3>
+                    <label>Title<input type="text" id="taskTitle" required placeholder="e.g. Build a Landing Page"></label>
+                    <label>Field
+                        <select id="taskField"><option>Frontend</option><option>Backend</option><option>UI/UX</option><option>Marketing</option><option>Other</option></select>
+                    </label>
+                    <label>Level
+                        <select id="taskLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+                    </label>
+                    <label>Required skills<input type="text" id="taskSkills" placeholder="e.g. HTML, CSS, JavaScript"></label>
+                    <p class="form-error" id="taskError"></p>
+                    <div class="modal-actions">
+                        <button type="button" class="cancel-btn" id="cancelTask">Cancel</button>
+                        <button type="submit" class="rate-btn">Post</button>
+                    </div>
+                </form>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="company common.js"></script>
+    <script src="company tasks.js"></script>
+
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

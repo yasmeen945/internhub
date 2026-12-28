@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Sign Up - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="company signup.css">
+    <link rel="stylesheet" href="darkmood.css">
+
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+
+    <header class="navbar">
+        <div class="logo">
+          <a href="sector1.html"> <img src="logo.png"alt="InternHub"></a> </div>
+        <nav class="nav-links">
+            <a href="sector1.html#how-it-works">How It Works</a>
+            <a href="sector1.html#internships">Find Internships</a>
+            <a href="sector1.html#companies">Companies</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+
+        <div class="nav-buttons">
+
+            <button type="button" id="darkModeBtn">&#127769; Dark Mode</button>
+
+            <a href="login.html">
+                <button type="button" class="login-btn">Log In</button>
+            </a>
+        </div>
+    </header>
+<main class="signup-section">
+
+        <div class="signup-box">
+
+            <h1>Create Company Account</h1>
+
+            <p class="subtitle">Find talented interns and build your team</p>
+            <form id="companySignupForm">
+                <div class="form-group">
+                    <label for="company-name">Company Name</label>
+
+                    <input
+                        type="text"
+                        id="company-name"
+                        placeholder="Enter company name"
+                        required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="sector">Sector</label>
+
+                        <select id="sector" required>
+                            <option value="">Select a sector</option>
+                            <option>Technology</option>
+                            <option>Design</option>
+                            <option>Marketing</option>
+                            <option>Data</option>
+                            <option>E-commerce</option>
+                            <option>Telecom</option>
+                            <option>Automotive</option>
+                            <option>Consulting</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="company-size">Company Size</label>
+
+                        <select id="company-size" required>
+                            <option value="">Select size</option>
+                            <option>1 - 10</option>
+                            <option>11 - 50</option>
+                            <option>51 - 200</option>
+                            <option>200+</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="location">Location</label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Cairo, Egypt"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="+20 100 000 0000"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="website">Website <span class="optional">(optional)</span></label>
+
+                    <input
+                        type="text"
+                        id="website"
+                        placeholder="www.yourcompany.com">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter company email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            required>
+
+                        <span class="eye">
+                            ◉
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            placeholder="Confirm your password"
+                            required>
+
+                        <span class="eye">
+                            ◉
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <label class="terms">
+
+                    <input type="checkbox" id="terms">
+
+                    <span>I agree to the <a href="privacy.html">Terms and Privacy Policy</a></span>
+
+                </label>
+
+                <p class="form-error" id="formError"></p>
+                <button
+                    type="submit"
+                    class="signup-btn">
+
+                    Sign Up
+
+                </button>
+
+            </form>
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Log In</a>
+            </p>
+        </div>
+    </main>
+    <footer class="footer">
+
+        <p>© 2026 InternHub. All rights reserved.</p>
+
+    </footer>
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="company signup.JS"></script>
+
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

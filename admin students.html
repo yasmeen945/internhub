@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students - InternHub Admin</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="admin dashboard.css">
+    <link rel="stylesheet" href="admin students.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin dashboard.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html" class="active">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html">
+                <span>📈</span> Statistics
+            </a>
+
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="admin settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Manage users,</p>
+                <h1>Students</h1>
+            </div>
+
+            <div class="admin-profile">
+                <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <div class="notification-wrap">
+
+                    <div class="notification" id="notifBtn"> 🔔
+                        <span class="notification-dot" id="notifDot"></span>
+                    </div>
+
+                </div>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===== Stat cards ===== -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">👨‍🎓</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="statTotal">0</h2>
+                    <span class="growth">All registered students</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🆕</div>
+                <div>
+                    <p>New This Month</p>
+                    <h2 id="statNew">0</h2>
+                    <span class="growth">Joined in December</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div>
+                    <p>Verified Skills</p>
+                    <h2 id="statVerified">0</h2>
+                    <span class="growth">Passed the skill test</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">⏸️</div>
+                <div>
+                    <p>Suspended</p>
+                    <h2 id="statSuspended">0</h2>
+                    <span class="growth">Accounts on hold</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== Students table ===== -->
+        <div class="dashboard-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>All Students</h2>
+                    <p>Search, filter and manage student accounts</p>
+                </div>
+            </div>
+
+            <div class="page-tools">
+
+                <div class="search-box">
+                    <span class="search-ico">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by name or email...">
+                </div>
+
+                <select class="filter-select" id="specFilter">
+                    <option value="all">All specializations</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Backend">Backend</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                </select>
+
+                <select class="filter-select" id="levelFilter">
+                    <option value="all">All levels</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Beginner">Beginner</option>
+                </select>
+
+                <select class="filter-select" id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Suspended">Suspended</option>
+                </select>
+
+                <button class="btn-export" id="exportBtn">⬇ Export CSV</button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="students-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Specialization</th>
+                            <th>Skill Level</th>
+                            <th>Applications</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===== Student modal ===== -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-box">
+
+            <h3 id="modalName">Student</h3>
+            <p class="modal-sub" id="modalEmail">email</p>
+
+            <div class="modal-row"><span>Specialization</span><strong id="modalSpec">-</strong></div>
+            <div class="modal-row"><span>Skill level</span><strong id="modalLevel">-</strong></div>
+            <div class="modal-row"><span>Applications</span><strong id="modalApps">-</strong></div>
+            <div class="modal-row"><span>Joined</span><strong id="modalJoined">-</strong></div>
+            <div class="modal-row"><span>Status</span><strong id="modalStatus">-</strong></div>
+
+            <button class="modal-close" id="modalClose">Close</button>
+
+        </div>
+    </div>
+
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="notifications-widget.js"></script>
+    <script src="admin students.js"></script>
+
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

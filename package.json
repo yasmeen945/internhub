@@ -1,0 +1,19 @@
+{
+  "name": "internhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InternHub - internship platform (front-end + Node/Express/SQLite back-end)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "seed": "node --no-warnings db.js --reset"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

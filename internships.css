@@ -1,0 +1,63 @@
+.page-hero { background: #ecf0fd; padding: 45px 48px; }
+.page-hero h1 { font-size: 42px; color: #102653; margin-bottom: 10px; }
+.page-hero h1 span { color: #f47721; }
+.page-hero p { color: #354565; }
+
+.all-page { width: 92%; max-width: 1500px; margin: 30px auto 50px; }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.filters input,
+.filters select {
+    flex: 1 1 160px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    color: #102653;
+}
+.filters input { flex: 2 1 260px; }
+#count { margin: 20px 0; font-weight: 600; }
+
+.all-page .internship-card { display: flex; flex-direction: column; }
+.all-page .tags { margin: 12px 0; }
+.all-page .about { display: none; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+.all-page .about.open { display: block; }
+.all-page .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; }
+.card-actions button,
+.card-actions a {
+    flex: 1;
+    padding: 11px 5px;
+    border: 1px solid #123b82;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.card-actions button { background: white; color: #123b82; }
+.card-actions a { background: #123b82; color: white; }
+
+body.dark .page-hero,
+body.dark .filters,
+body.dark .all-page .internship-card { background: #172235; }
+body.dark .page-hero h1,
+body.dark .page-hero p,
+body.dark .all-page h3,
+body.dark .all-page .company-name,
+body.dark .all-page .details,
+body.dark .all-page .tags span { color: white; }
+
+@media (max-width: 650px) {
+    .page-hero { padding: 30px 20px; text-align: center; }
+    .page-hero h1 { font-size: 30px; }
+}

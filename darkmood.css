@@ -1,0 +1,64 @@
+body.dark {
+    background: #101827;
+    color: white;
+}
+
+body.dark .navbar {
+    background: #172235;
+}
+
+body.dark .signup-container {
+    background: #172235;
+}
+body.dark {
+    background: #101827;
+    color: white;
+}
+
+body.dark .main-content {
+    background: #101827;
+}
+
+body.dark .top-header,
+body.dark .welcome,
+body.dark .stat-card,
+body.dark .dashboard-card {
+    background: #172235;
+    color: white;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3 {
+    color: white;
+}
+
+body.dark p {
+    color: #cbd5e1;
+}
+
+body.dark .sidebar {
+    background: #0b1f4b;
+}
+
+body.dark .card-header a {
+    color: #77afe4;
+}
+
+body.dark table {
+    color: white;
+}
+
+body.dark th {
+    color: #cbd5e1;
+}
+body.dark .content-card,
+body.dark .internship-item,
+body.dark .application-item{background:#172235;color:white}
+
+body.dark .skill-chips span{background:#22365a;color:#9cc4ff}
+body.dark .form-group input[type="file"]{background:#101827;color:white}
+
+body.dark .modal-box{background:#172235}
+body.dark .modal-box h3,body.dark .modal-box label{color:white}
+body.dark .modal-box input,body.dark .modal-box select{background:#101827;color:white;border-color:#2a3b57}

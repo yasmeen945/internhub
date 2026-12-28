@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applicants - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="company dashboard.css">
+    <style>
+        .d-sub{color:#718096;font-size:13px;margin:-6px 0 4px}
+        .d-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:6px 0 4px}
+        .d-grid div{background:#f5f7fc;border-radius:10px;padding:10px 12px}
+        .d-grid span{display:block;font-size:11px;color:#718096;margin-bottom:4px}
+        .d-grid strong{font-size:14px;color:#102653}
+        .d-label{display:block;font-size:12px;color:#718096;margin-top:6px}
+        .d-text{font-size:13px;line-height:1.6;color:#102653;margin:4px 0 0}
+        body.dark .d-grid div{background:#101827}
+        body.dark .d-grid strong{color:#fff}
+        body.dark .d-sub,body.dark .d-label{color:#9fb0cc}
+        body.dark .d-text{color:#e8eefc}
+    </style>
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="company dashboard.html"><span>📊</span> Dashboard</a>
+
+                <a href="company internships.html"><span>💼</span> Internships</a>
+
+                <a href="company applicants.html" class="active"><span>👥</span> Applicants</a>
+
+                <a href="company tasks.html"><span>📝</span> Tasks</a>
+
+                <a href="company profile.html"><span>🏢</span> Company Profile</a>
+
+                <a href="sector1.html"><span>🏠</span> Home</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="company settings.html" class="active"><span>⚙️</span> Settings</a>
+
+                <a href="#" id="logoutBtn"><span>↪</span> Log Out</a>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <h1>Applicants</h1>
+                    <p class="page-sub">Everyone who applied to your internships.</p>
+                </div>
+
+                <div class="company-user">
+                    <div class="user-icon">🏢</div>
+                    <div>
+                        <strong>TechNova Inc.</strong>
+                        <small>Company Account</small>
+                    </div>
+                    <button id="darkModeBtn">Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <div class="filters" id="filters">
+                <button class="filter-chip active" data-filter="All">All</button>
+                <button class="filter-chip" data-filter="New">New</button>
+                <button class="filter-chip" data-filter="Shortlisted">Shortlisted</button>
+                <button class="filter-chip" data-filter="Invited">Invited</button>
+                <button class="filter-chip" data-filter="Hired">Hired</button>
+            </div>
+
+            <section class="dashboard-card internships-table">
+
+                <div class="card-header">
+                    <div>
+                        <h3>All Applicants</h3>
+                        <p><span id="applicantCount">0</span> applicants in total</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Internship</th>
+                                <th>Level</th>
+                                <th>Applied</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicantsBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <div class="modal" id="applicantModal" hidden>
+                <div class="modal-box">
+                    <h3 id="apTitle">Applicant</h3>
+                    <p class="d-sub" id="apSub">Frontend Intern</p>
+                    <div class="d-grid">
+                        <div><span>Level</span><strong id="apLevel">-</strong></div>
+                        <div><span>Applied</span><strong id="apDate">-</strong></div>
+                        <div><span>Status</span><strong id="apStatus">-</strong></div>
+                    </div>
+                    <span class="d-label">Skills</span>
+                    <p class="d-text" id="apSkills">-</p>
+                    <span class="d-label">Task score</span>
+                    <p class="d-text" id="apScore">-</p>
+                    <div class="modal-actions">
+                        <button type="button" class="cancel-btn" id="closeApplicant">Close</button>
+                        <button type="button" class="ghost-btn" id="shortlistBtn">Shortlist</button>
+                        <button type="button" class="invite-btn" id="inviteBtn">Invite to Intern</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="company common.js"></script>
+    <script src="company applicants.js"></script>
+
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

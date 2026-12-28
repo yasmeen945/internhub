@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tasks - InternHub Admin</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="admin dashboard.css">
+    <link rel="stylesheet" href="admin students.css">
+    <link rel="stylesheet" href="admin tasks.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin dashboard.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html" class="active">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html">
+                <span>📈</span> Statistics
+            </a>
+
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="admin settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Review company tasks,</p>
+                <h1>Tasks</h1>
+            </div>
+
+            <div class="admin-profile">
+                <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <div class="notification-wrap">
+
+                    <div class="notification" id="notifBtn"> 🔔
+                        <span class="notification-dot" id="notifDot"></span>
+                    </div>
+
+                </div>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===== Stat cards ===== -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📝</div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="statTotal">0</h2>
+                    <span class="growth">Posted by companies</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div>
+                    <p>Pending Review</p>
+                    <h2 id="statPending">0</h2>
+                    <span class="growth">Waiting for approval</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div>
+                    <p>Approved</p>
+                    <h2 id="statApproved">0</h2>
+                    <span class="growth">Students can apply</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🚫</div>
+                <div>
+                    <p>Rejected</p>
+                    <h2 id="statRejected">0</h2>
+                    <span class="growth">Not published</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>All Tasks</h2>
+                    <p>Tasks posted by companies waiting for admin review</p>
+                </div>
+            </div>
+
+            <div class="page-tools">
+
+                <div class="search-box">
+                    <span class="search-ico">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by company or task...">
+                </div>
+
+                <select class="filter-select" id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <select class="filter-select" id="difficultyFilter">
+                    <option value="all">All difficulties</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+
+                <button class="btn-export" id="exportBtn">⬇ Export CSV</button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="students-table">
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Task</th>
+                            <th>Difficulty</th>
+                            <th>Submissions</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tasksBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note" id="tableNote"></p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===== Task modal ===== -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal-box">
+
+            <h3 id="modalTitle">Task</h3>
+            <p class="modal-sub" id="modalCompany">Company</p>
+
+            <div class="modal-row"><span>Difficulty</span><strong id="modalDifficulty">-</strong></div>
+            <div class="modal-row"><span>Duration</span><strong id="modalDuration">-</strong></div>
+            <div class="modal-row"><span>Submissions</span><strong id="modalSubmissions">-</strong></div>
+            <div class="modal-row"><span>Status</span><strong id="modalStatus">-</strong></div>
+
+            <div class="modal-actions" id="modalActions">
+                <button class="modal-btn approve" id="modalApprove">Approve</button>
+                <button class="modal-btn reject" id="modalReject">Reject</button>
+            </div>
+
+            <button class="modal-close" id="modalClose">Close</button>
+
+        </div>
+    </div>
+
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="notifications-widget.js"></script>
+    <script src="admin tasks.js"></script>
+
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

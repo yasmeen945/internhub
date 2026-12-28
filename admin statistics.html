@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Statistics - InternHub Admin</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="admin dashboard.css">
+    <link rel="stylesheet" href="admin students.css">
+    <link rel="stylesheet" href="admin statistics.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin dashboard.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html" class="active">
+                <span>📈</span> Statistics
+            </a>
+
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="admin settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Platform overview,</p>
+                <h1>Statistics</h1>
+            </div>
+
+            <div class="admin-profile">
+                <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <div class="notification-wrap">
+
+                    <div class="notification" id="notifBtn"> 🔔
+                        <span class="notification-dot" id="notifDot"></span>
+                    </div>
+
+                </div>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===== Main numbers ===== -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">👨‍🎓</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2>12</h2>
+                    <span class="growth">+2 this month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🏢</div>
+                <div>
+                    <p>Total Companies</p>
+                    <h2>15</h2>
+                    <span class="growth">+1 this month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">💼</div>
+                <div>
+                    <p>Active Internships</p>
+                    <h2>66</h2>
+                    <span class="growth">+5 this month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📝</div>
+                <div>
+                    <p>Total Applications</p>
+                    <h2>57</h2>
+                    <span class="growth">+9 this month</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== Small numbers ===== -->
+        <div class="mini-grid">
+
+            <div class="mini-card">
+                <span class="mini-label">Tasks posted</span>
+                <strong>12</strong>
+            </div>
+
+            <div class="mini-card">
+                <span class="mini-label">Pending approvals</span>
+                <strong>9</strong>
+            </div>
+
+            <div class="mini-card">
+                <span class="mini-label">Open reports</span>
+                <strong>4</strong>
+            </div>
+
+            <div class="mini-card">
+                <span class="mini-label">Internship approval rate</span>
+                <strong>89%</strong>
+            </div>
+
+        </div>
+
+
+        <!-- ===== Range + export ===== -->
+        <div class="stats-toolbar">
+
+            <div class="range-buttons">
+                <button type="button" class="range-btn" data-range="1">This month</button>
+                <button type="button" class="range-btn" data-range="3">Last 3 months</button>
+                <button type="button" class="range-btn active" data-range="6">Last 6 months</button>
+                <button type="button" class="range-btn" data-range="12">This year</button>
+            </div>
+
+            <button class="btn-export" id="exportBtn">⬇ Export CSV</button>
+
+        </div>
+
+
+        <!-- ===== Charts ===== -->
+        <div class="charts-grid">
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Applications per month</h2>
+                        <p id="monthSub">Last 6 months</p>
+                    </div>
+                </div>
+
+                <div class="bars" id="monthBars"></div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Internships by sector</h2>
+                        <p>Where the 66 internships come from</p>
+                    </div>
+                </div>
+
+                <div class="donut-wrap">
+                    <svg class="donut" viewBox="0 0 160 160" id="donut"></svg>
+                    <div class="legend" id="donutLegend"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Applications by specialization</h2>
+                        <p>57 applications across 3 tracks</p>
+                    </div>
+                </div>
+
+                <div class="hbars" id="specBars"></div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Students by skill level</h2>
+                        <p>Based on the skill test</p>
+                    </div>
+                </div>
+
+                <div class="hbars" id="levelBars"></div>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="notifications-widget.js"></script>
+    <script src="admin statistics.js"></script>
+
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

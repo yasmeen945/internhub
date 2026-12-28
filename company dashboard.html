@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Dashboard - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="company dashboard.css">
+
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="company dashboard.html" class="active">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="company internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="company applicants.html">
+                <span>👥</span> Applicants
+            </a>
+
+            <a href="company tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="company profile.html">
+                <span>🏢</span> Company Profile
+            </a>
+
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="company settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <h1>Company Dashboard</h1>
+                    <p>Manage your internships and applicants.</p>
+                </div>
+
+                <div class="company-user">
+                    <div class="user-icon">🏢</div>
+
+                    <div>
+                        
+                        <strong>TechNova Inc.</strong>
+                        <small>Company Account</small>
+                        
+                    </div>
+                                    <button id="darkModeBtn">🌙 Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+
+                </div>
+
+            </header>
+
+
+            <section class="welcome">
+
+                <div>
+                    <h2>Welcome, TechNova Inc. 👋</h2>
+
+                    <p>Manage your internships, applicants and company profilefrom one simple dashboard.</p>
+                </div>
+
+                <div class="welcome-actions"><button class="post-btn secondary" data-type="task">+ Post Task</button><button class="post-btn" data-type="internship">+ Post Internship</button></div>
+
+            </section>
+
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">💼</div>
+
+                    <div>
+                        <p>Active Internships</p>
+                        <h3>8</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">👥</div>
+
+                    <div>
+                        <p>Total Applicants</p>
+                        <h3>156</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">✓</div>
+
+                    <div>
+                        <p>Hired Interns</p>
+                        <h3>12</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="dashboard-grid">
+
+
+                <div class="dashboard-card applicants-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Recent Applicants</h3>
+                            <p>Latest students who applied</p>
+                        </div>
+
+                        <a href="company applicants.html">View All →</a>
+
+                    </div>
+
+
+                    <div class="applicant">
+
+                        <div class="avatar">AM</div>
+
+                        <div class="applicant-info">
+
+                            <strong>Ahmed Mohamed</strong>
+                            <span>Frontend Intern</span>
+
+                        </div>
+
+                        <button class="view-btn">View</button>
+
+                    </div>
+
+
+                    <div class="applicant">
+
+                        <div class="avatar">SA</div>
+
+                        <div class="applicant-info">
+
+                            <strong>Sara Ali</strong>
+                            <span>UI/UX Intern</span>
+
+                        </div>
+
+                        <button class="view-btn">View</button>
+
+                    </div>
+
+
+                    <div class="applicant">
+
+                        <div class="avatar">OH</div>
+
+                        <div class="applicant-info">
+
+                            <strong>Omar Hassan</strong>
+                            <span>Backend Intern</span>
+                        </div>
+
+                        <button class="view-btn">View</button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Applications Overview</h3>
+                            <p id="chartSub">Applications received in May</p>
+                        </div>
+
+                        <select id="chartMonth">
+                            <option>January</option>
+                            <option>February</option>
+                            <option>March</option>
+                            <option>April</option>
+                            <option selected>May</option>
+                            <option>June</option>
+                            <option>July</option>
+                            <option>August</option>
+                            <option>September</option>
+                            <option>October</option>
+                            <option>November</option>
+                            <option>December</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="chart">
+
+                        <div class="chart-lines"></div>
+
+                        <div class="chart-line">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-labels" id="chartLabels">
+                        <span>May 1</span>
+                        <span>May 8</span>
+                        <span>May 15</span>
+                        <span>May 22</span>
+                        <span>May 29</span>
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            
+            <section class="dashboard-card internships-table">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Active Internships</h3>
+                        <p>Manage your current internship opportunities</p>
+                    </div>
+
+                    <a href="company internships.html">View All →</a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Internship</th>
+                                <th>Applicants</th>
+                                <th>Status</th>
+                                <th>Deadline</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="internshipsBody">
+                            <tr>
+                                <td>
+                                    <strong>Frontend Developer Intern</strong>
+                                    <small>Technology</small>
+                                </td>
+                                <td>42</td>
+                                <td>
+                                    <span class="status active-status">Active</span>
+                                </td>
+                                <td>June 15</td>
+                                <td>
+                                    <button class="details-btn">Details</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>UI/UX Design Intern</strong>
+                                    <small>Design</small>
+                                </td>
+                                <td>31</td>
+                                <td>
+                                    <span class="status active-status">Active</span>
+                                </td>
+                                <td>June 20</td>
+                                <td>
+                                    <button class="details-btn">Details</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Backend Developer Intern</strong>
+                                    <small>Technology</small>
+                                </td>
+                                <td>27</td>
+                                <td>
+                                    <span class="status active-status">Active</span>
+                                </td>
+                                <td>June 25</td>
+                                <td>
+                                    <button class="details-btn">Details</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        <section class="dashboard-card internships-table">
+                <div class="card-header">
+                    <div>
+                        <h3>Task Submissions</h3>
+                        <p>Review student work, rate it, and discover talent</p>
+                    </div>
+                    <a href="company tasks.html">View All →</a>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Task</th><th>Student</th><th>Level</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Build a Landing Page</strong><small>Frontend</small></td><td>Yasmeen</td><td>Intermediate</td><td><span class="status active-status">Submitted</span></td><td><button class="rate-btn">Rate</button></td></tr>
+                            <tr><td><strong>Write SQL Queries</strong><small>Backend</small></td><td>Omar</td><td>Beginner</td><td><span class="status active-status">Rated 4.6</span></td><td><button class="rate-btn">Rate</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        <section class="dashboard-card internships-table">
+                <div class="card-header">
+                    <div>
+                        <h3>My Posted Tasks</h3>
+                        <p>Tasks you posted for students (they appear after admin approval)</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Task</th><th>Level</th><th>Status</th><th>Posted</th><th>Action</th></tr></thead>
+                        <tbody id="tasksBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+             <div class="modal" id="postModal" hidden>
+        <form class="modal-box" id="postForm">
+            <h3 id="modalTitle">Post Internship</h3>
+            <label>Title<input type="text" id="itemTitle" required placeholder="e.g. Frontend Developer Intern"></label>
+            <label>Field
+                <select id="itemField"><option>Frontend</option><option>Backend</option><option>UI/UX Design</option><option>Other</option></select>
+            </label>
+            <label id="levelLabel" hidden>Level
+                <select id="itemLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+            </label>
+            <label id="deadlineLabel">Deadline<input type="date" id="itemDeadline"></label>
+            <label>Required skills<input type="text" id="itemSkills" placeholder="e.g. HTML, CSS, JavaScript"></label>
+            <p class="form-error" id="modalError"></p>
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelPost">Cancel</button>
+                <button type="submit" class="rate-btn">Post</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal" id="applicantModal" hidden>
+        <div class="modal-box">
+            <h3 id="apTitle">Applicant</h3>
+            <p class="d-sub" id="apSub">Frontend Intern</p>
+            <div class="d-grid">
+                <div><span>Level</span><strong id="apLevel">-</strong></div>
+                <div><span>Applied</span><strong id="apDate">-</strong></div>
+                <div><span>Status</span><strong id="apStatus">-</strong></div>
+            </div>
+            <span class="d-label">Skills</span>
+            <p class="d-text" id="apSkills">-</p>
+            <span class="d-label">Task score</span>
+            <p class="d-text" id="apScore">-</p>
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="closeApplicant">Close</button>
+                <button type="button" class="invite-btn" id="inviteFromModal">Invite to Intern</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="detailsModal" hidden>
+        <div class="modal-box">
+            <h3 id="dTitle">Internship</h3>
+            <p class="d-sub" id="dField">Technology</p>
+            <div class="d-grid">
+                <div><span>Status</span><strong id="dStatus">Active</strong></div>
+                <div><span>Applicants</span><strong id="dApplicants">0</strong></div>
+                <div><span>Deadline</span><strong id="dDeadline">-</strong></div>
+            </div>
+            <span class="d-label">Required skills</span>
+            <p class="d-text" id="dSkills">-</p>
+            <span class="d-label">Description</span>
+            <p class="d-text" id="dDesc">-</p>
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="closeDetails">Close</button>
+                <a class="invite-btn" href="company internships.html" style="text-decoration:none">Open Internships</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rateModal" hidden>
+        <form class="modal-box" id="rateForm">
+            <h3 id="rateTitle">Rate submission</h3>
+            <p class="d-sub" id="rateSub">Build a Landing Page · Yasmeen</p>
+            <span class="d-label">Your score</span>
+            <div class="stars" id="starRow">
+                <span class="star" data-v="1">★</span>
+                <span class="star" data-v="2">★</span>
+                <span class="star" data-v="3">★</span>
+                <span class="star" data-v="4">★</span>
+                <span class="star" data-v="5">★</span>
+            </div>
+            <label class="d-label" for="rateNote">Comment (optional)</label>
+            <textarea id="rateNote" style="width:100%;min-height:80px;border:1px solid #e3e8f2;border-radius:8px;padding:10px;font-family:inherit;font-size:13px;margin-top:6px"></textarea>
+            <p class="form-error" id="rateError"></p>
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelRate">Cancel</button>
+                <button type="submit" class="save-btn">Save rating</button>
+            </div>
+        </form>
+    </div>
+
+    <style>
+        .d-sub{color:#718096;font-size:13px;margin:-6px 0 4px}
+        .d-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:6px 0 4px}
+        .d-grid div{background:#f5f7fc;border-radius:10px;padding:10px 12px}
+        .d-grid span{display:block;font-size:11px;color:#718096;margin-bottom:4px}
+        .d-grid strong{font-size:14px;color:#102653}
+        .d-label{display:block;font-size:12px;color:#718096;margin-top:6px}
+        .d-text{font-size:13px;line-height:1.6;color:#102653;margin:4px 0 0}
+    </style>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="company common.js"></script>
+    <script src="company dashboard.js"></script>
+   
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

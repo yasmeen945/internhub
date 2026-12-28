@@ -1,0 +1,18 @@
+.page-hero { background: #ecf0fd; padding: 45px 20px; text-align: center; }
+.page-hero h1 { font-size: 42px; color: #102653; margin-bottom: 10px; }
+.page-hero h1 span { color: #f47721; }
+.all-page { width: 92%; max-width: 1500px; margin: 30px auto 50px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; background: white; padding: 15px; border-radius: 12px; }
+.filters input, .filters select { flex: 1 1 160px; height: 42px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; }
+.filters input { flex: 3 1 260px; }
+#count { margin: 20px 0; font-weight: 600; }
+.company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.company-card { background: white; border-radius: 14px; padding: 22px; text-align: center; box-shadow: 0 5px 16px rgba(16, 38, 83, 0.08); }
+.company-pic { height: 70px; display: flex; align-items: center; justify-content: center; background: #f2f6ff; border-radius: 10px; font-size: 22px; font-weight: 700; color: #123b82; }
+.company-pic img { max-width: 70%; max-height: 45px; }
+.company-card h3 { margin: 16px 0 6px; }
+.company-card p { font-size: 14px; margin-bottom: 8px; }
+.company-card a { display: block; margin-top: 14px; padding: 11px; border-radius: 7px; background: #123b82; color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+body.dark .page-hero, body.dark .filters, body.dark .company-card { background: #172235; }
+body.dark .page-hero h1 { color: white; }
+.page-hero .company-pic { width: 220px; margin: 0 auto 18px; background: white; }

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Profile - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="company dashboard.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="company dashboard.html"><span>📊</span> Dashboard</a>
+
+                <a href="company internships.html"><span>💼</span> Internships</a>
+
+                <a href="company applicants.html"><span>👥</span> Applicants</a>
+
+                <a href="company tasks.html"><span>📝</span> Tasks</a>
+
+                <a href="company profile.html" class="active"><span>🏢</span> Company Profile</a>
+
+                <a href="sector1.html"><span>🏠</span> Home</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="company settings.html" class="active"><span>⚙️</span> Settings</a>
+
+                <a href="#" id="logoutBtn"><span>↪</span> Log Out</a>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <h1>Company Profile</h1>
+                    <p class="page-sub">The details students see next to your internships.</p>
+                </div>
+
+                <div class="company-user">
+                    <div class="user-icon">🏢</div>
+                    <div>
+                        <strong>TechNova Inc.</strong>
+                        <small>Company Account</small>
+                    </div>
+                    <button id="darkModeBtn">Dark Mode</button>
+                    <div class="notification-wrap"><button type="button" class="notification" id="notifBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notifDot"></span></button></div>
+                </div>
+
+            </header>
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Company Profile</h3>
+                        <p>This is what students see on your internships</p>
+                    </div>
+                </div>
+
+                <form class="form-grid" id="profileForm">
+
+                    <div>
+                        <label for="pName">Company name</label>
+                        <input type="text" id="pName" placeholder="TechNova Inc.">
+                    </div>
+
+                    <div>
+                        <label for="pSector">Sector</label>
+                        <select id="pSector">
+                            <option>Technology</option>
+                            <option>Design</option>
+                            <option>Marketing</option>
+                            <option>Data</option>
+                            <option>E-commerce</option>
+                            <option>Telecom</option>
+                            <option>Automotive</option>
+                            <option>Consulting</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="pWebsite">Website</label>
+                        <input type="text" id="pWebsite" placeholder="www.technova.com">
+                    </div>
+
+                    <div>
+                        <label for="pEmail">Contact email</label>
+                        <input type="email" id="pEmail" placeholder="hr@technova.com">
+                    </div>
+
+                    <div>
+                        <label for="pPhone">Phone</label>
+                        <input type="text" id="pPhone" placeholder="+20 100 000 0000">
+                    </div>
+
+                    <div>
+                        <label for="pLocation">Location</label>
+                        <input type="text" id="pLocation" placeholder="Cairo, Egypt">
+                    </div>
+
+                    <div>
+                        <label for="pSize">Company size</label>
+                        <select id="pSize">
+                            <option>1 - 10</option>
+                            <option>11 - 50</option>
+                            <option>51 - 200</option>
+                            <option>200+</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="pFounded">Founded</label>
+                        <input type="text" id="pFounded" placeholder="2019">
+                    </div>
+
+                    <div class="full">
+                        <label for="pAbout">About the company</label>
+                        <textarea id="pAbout" placeholder="Two or three lines about what the company does and what interns will work on."></textarea>
+                    </div>
+
+                    <div class="full form-actions">
+                        <span class="saved-note" id="profileNote"></span>
+                        <button type="submit" class="save-btn">Save profile</button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Profile preview</h3>
+                        <p>How it appears to students</p>
+                    </div>
+                </div>
+
+                <div class="person">
+                    <div class="avatar" id="pvInitials">TN</div>
+                    <div class="person-info">
+                        <strong id="pvName">TechNova Inc.</strong>
+                        <span id="pvLine">Technology · Cairo, Egypt</span>
+                    </div>
+                </div>
+
+                <span class="d-label">About</span>
+                <p class="d-text" id="pvAbout">-</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="company common.js"></script>
+    <script src="company profile.js"></script>
+
+<script src="notifications-widget.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+/* ===== Privacy Policy page ===== */
+
+.legal-hero {
+    width: 100%;
+    background: #102653;
+    color: white;
+    padding: 55px 45px 65px;
+    text-align: center;
+}
+
+.legal-hero .small-title {
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
+.legal-hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.legal-hero h1 span {
+    color: #ff8a00;
+}
+
+.legal-hero p {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #dce6f7;
+}
+
+.legal-hero .updated {
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: #9cc4ff;
+}
+
+.legal-wrap {
+    width: 90%;
+    max-width: 1080px;
+    margin: -35px auto 70px;
+}
+
+.legal-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.legal-toc {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 30px rgba(16, 38, 83, 0.10);
+    position: sticky;
+    top: 90px;
+}
+
+.legal-toc h4 {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ff8a00;
+    margin-bottom: 12px;
+}
+
+.legal-toc a {
+    display: block;
+    font-size: 13.5px;
+    color: #33445e;
+    text-decoration: none;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f3f9;
+}
+
+.legal-toc a:last-child {
+    border-bottom: none;
+}
+
+.legal-toc a:hover {
+    color: #ff8a00;
+}
+
+.legal-card {
+    background: white;
+    border-radius: 16px;
+    padding: 34px 34px 30px;
+    box-shadow: 0 10px 30px rgba(16, 38, 83, 0.10);
+}
+
+.legal-card section {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #eef2f8;
+    scroll-margin-top: 90px;
+}
+
+.legal-card section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.legal-card h2 {
+    font-size: 18px;
+    color: #102653;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legal-card h2 .num {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 8px;
+    background: #eef3fb;
+    color: #123b82;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legal-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4a5a73;
+    margin-bottom: 10px;
+}
+
+.legal-card ul {
+    margin: 8px 0 10px 18px;
+}
+
+.legal-card li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4a5a73;
+    margin-bottom: 6px;
+}
+
+.legal-card a {
+    color: #123b82;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.legal-card a:hover {
+    color: #ff8a00;
+}
+
+.legal-card .note-box {
+    background: #f6f9ff;
+    border-left: 3px solid #ff8a00;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font-size: 13.5px;
+    color: #33445e;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+/* ===== Dark mode ===== */
+body.dark .legal-toc,
+body.dark .legal-card {
+    background: #172235;
+    box-shadow: none;
+    border: 1px solid #2a3b57;
+}
+
+body.dark .legal-toc a {
+    color: #cbd5e1;
+    border-bottom-color: #24344d;
+}
+
+body.dark .legal-toc a:hover {
+    color: #ff8a00;
+}
+
+body.dark .legal-card h2 {
+    color: white;
+}
+
+body.dark .legal-card h2 .num {
+    background: #22365a;
+    color: #9cc4ff;
+}
+
+body.dark .legal-card p,
+body.dark .legal-card li {
+    color: #cbd5e1;
+}
+
+body.dark .legal-card section {
+    border-bottom-color: #24344d;
+}
+
+body.dark .legal-card a {
+    color: #9cc4ff;
+}
+
+body.dark .legal-card a:hover {
+    color: #ff8a00;
+}
+
+body.dark .legal-card .note-box {
+    background: #101827;
+    color: #cbd5e1;
+}
+
+@media (max-width: 900px) {
+    .legal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-toc {
+        position: static;
+        order: 2;
+    }
+
+    .legal-hero {
+        padding: 42px 22px 60px;
+    }
+
+    .legal-hero h1 {
+        font-size: 28px;
+    }
+
+    .legal-card {
+        padding: 24px 20px;
+    }
+}

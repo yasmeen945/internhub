@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Test - InternHub</title>
+    <script src="ui.js"></script>
+    <link rel="stylesheet" href="skill-test.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+    <main class="test-page">
+        <div class="test-card">
+
+            <a href="sector1.html"><img class="test-logo" src="logo.png" alt="InternHub"></a>
+
+            <section id="chooser">
+                <p class="small-title">SKILL TEST</p>
+                <h2>Which track do you want to be tested on?</h2>
+                <p class="note" id="lastResult"></p>
+                <div class="tracks" id="tracks"></div>
+                <a class="back-link" href="student dashboard.html">Back to my dashboard</a>
+            </section>
+
+            <div id="quiz" hidden>
+                <p class="small-title" id="trackName"></p>
+                <div class="progress"><div class="progress-bar" id="bar"></div></div>
+                <p class="count" id="count"></p>
+                <h2 id="question"></h2>
+                <div class="options" id="options"></div>
+                <button class="next-btn" id="nextBtn" disabled>Next</button>
+            </div>
+
+            <div id="result" hidden>
+                <h1>Your level: <span id="level"></span></h1>
+                <p id="scoreText"></p>
+                <p class="note">We'll recommend tasks that fit this level. Finish them to earn verified skills and raise your match percentage.</p>
+                <button class="next-btn" type="button" id="anotherBtn">Choose another track</button>
+                <button class="next-btn retake-btn" type="button" id="againBtn">Retake this track</button>
+                <a class="next-btn link-btn" href="student dashboard.html">Go to My Dashboard</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="skill-test.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports - InternHub Admin</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="admin dashboard.css">
+    <link rel="stylesheet" href="admin students.css">
+    <link rel="stylesheet" href="admin reports.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin dashboard.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html" class="active">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html">
+                <span>📈</span> Statistics
+            </a>
+
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="admin settings.html">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Review reported content,</p>
+                <h1>Reports</h1>
+            </div>
+
+            <div class="admin-profile">
+                <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <div class="notification-wrap">
+
+                    <div class="notification" id="notifBtn"> 🔔
+                        <span class="notification-dot" id="notifDot"></span>
+                    </div>
+
+                </div>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===== Stat cards ===== -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📄</div>
+                <div>
+                    <p>Total Reports</p>
+                    <h2 id="statTotal">0</h2>
+                    <span class="growth">All time</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div>
+                    <p>Open</p>
+                    <h2 id="statOpen">0</h2>
+                    <span class="growth">Waiting for review</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div>
+                    <p>Resolved</p>
+                    <h2 id="statResolved">0</h2>
+                    <span class="growth">Action was taken</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🗑️</div>
+                <div>
+                    <p>Dismissed</p>
+                    <h2 id="statDismissed">0</h2>
+                    <span class="growth">No action needed</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>All Reports</h2>
+                    <p>Reports sent by students about internships, companies and tasks</p>
+                </div>
+            </div>
+
+            <div class="page-tools">
+
+                <div class="search-box">
+                    <span class="search-ico">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by target or reporter...">
+                </div>
+
+                <select class="filter-select" id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Dismissed">Dismissed</option>
+                </select>
+
+                <select class="filter-select" id="typeFilter">
+                    <option value="all">All types</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Company">Company</option>
+                    <option value="Task">Task</option>
+                    <option value="User">User</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="students-table">
+
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th>Target</th>
+                            <th>Type</th>
+                            <th>Reporter</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportsBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note" id="tableNote"></p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===== Report modal ===== -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-box">
+
+            <h3 id="modalTitle">Report</h3>
+            <p class="modal-sub" id="modalTarget">Target</p>
+
+            <div class="modal-row"><span>Type</span><strong id="modalType">-</strong></div>
+            <div class="modal-row"><span>Reason</span><strong id="modalReason">-</strong></div>
+            <div class="modal-row"><span>Reported by</span><strong id="modalReporter">-</strong></div>
+            <div class="modal-row"><span>Date</span><strong id="modalDate">-</strong></div>
+            <div class="modal-row"><span>Status</span><strong id="modalStatus">-</strong></div>
+
+            <div class="modal-actions" id="modalActions">
+                <button class="modal-btn approve" id="modalResolve">Mark as resolved</button>
+                <button class="modal-btn reject" id="modalDismiss">Dismiss</button>
+            </div>
+
+            <button class="modal-close" id="modalClose">Close</button>
+
+        </div>
+    </div>
+
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="notifications-widget.js"></script>
+    <script src="admin reports.js"></script>
+
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

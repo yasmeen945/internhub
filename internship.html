@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Details - Intern Hub</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="sector1.css">
+    <link rel="stylesheet" href="internships.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <style>
+        .job-hero { background: #eef3fc; padding: 34px 40px 30px; }
+        .job-hero-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+        .job-logo {
+            width: 96px; height: 96px; flex: 0 0 96px; background: #fff; border: 1px solid #e4ebf7;
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            padding: 12px; font-weight: 700; color: #102653;
+        }
+        .job-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .job-hero h1 { font-size: 30px; color: #102653; margin-bottom: 6px; }
+        .job-company { font-size: 14px; color: #5b6b85; }
+        .job-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .job-meta span {
+            background: #fff; border: 1px solid #e4ebf7; color: #33445e; font-size: 12px;
+            padding: 6px 12px; border-radius: 20px;
+        }
+
+        .job-layout {
+            max-width: 1120px; margin: 0 auto; padding: 26px 40px 60px;
+            display: grid; grid-template-columns: 1fr 330px; gap: 20px; align-items: start;
+        }
+        .job-card { background: #fff; border-radius: 14px; padding: 22px 24px; box-shadow: 0 2px 14px rgba(16,38,83,.06); }
+        .job-card + .job-card { margin-top: 18px; }
+        .job-card h2 { font-size: 15px; color: #102653; margin-bottom: 10px; }
+        .job-card p { font-size: 13.5px; color: #4a5a74; line-height: 1.8; }
+        .job-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+        .job-skills span { background: #eef3fc; color: #17408b; font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 20px; }
+        .job-facts { list-style: none; margin: 14px 0 18px; padding: 0; }
+        .job-facts li { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: #5b6b85; padding: 9px 0; border-bottom: 1px solid #f1f4fa; }
+        .job-facts li:last-child { border-bottom: none; }
+        .job-facts b { color: #102653; font-weight: 600; }
+        .job-match {
+            display: flex; align-items: center; gap: 10px; background: #fff4e6; color: #b45309;
+            font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 10px; margin-bottom: 6px;
+        }
+        .job-apply {
+            width: 100%; height: 44px; border: none; border-radius: 9px; background: #123b82; color: #fff;
+            font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+        }
+        .job-apply:hover { background: #0b2558; }
+        .job-apply:disabled { background: #0f7a4d; cursor: default; }
+        .job-save {
+            width: 100%; height: 42px; margin-top: 10px; border: 1px solid #dbe4f3; border-radius: 9px;
+            background: #fff; color: #102653; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+        }
+        .job-save:hover { border-color: #17408b; color: #17408b; }
+        .job-back { display: block; text-align: center; margin-top: 14px; font-size: 12.5px; color: #17408b; text-decoration: none; }
+        .job-back:hover { color: #ff8a00; }
+        .job-empty { max-width: 1120px; margin: 40px auto; text-align: center; color: #5b6b85; font-size: 14px; }
+        .job-empty a { color: #17408b; }
+        body.dark .job-back, body.dark .job-empty a { color: #9dc0ff; }
+        body.dark .job-back:hover { color: #ff8a00; }
+        body.dark .job-empty { color: #9fb0c9; }
+
+        body.dark .job-hero { background: #0d1a2e; }
+        body.dark .job-hero h1, body.dark .job-logo { color: #fff; }
+        body.dark .job-logo, body.dark .job-meta span, body.dark .job-card { background: #172235; border-color: #24344d; box-shadow: none; }
+        body.dark .job-meta span, body.dark .job-card p, body.dark .job-facts li { color: #cbd5e1; }
+        body.dark .job-card h2, body.dark .job-facts b { color: #fff; }
+        body.dark .job-skills span { background: #22365a; color: #9cc4ff; }
+        body.dark .job-save { background: #172235; border-color: #24344d; color: #fff; }
+        body.dark .job-facts li { border-bottom-color: #22304a; }
+
+        @media (max-width: 900px) {
+            .job-hero { padding: 24px 18px; }
+            .job-hero-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .job-logo { width: 72px; height: 72px; flex: 0 0 72px; }
+            .job-hero h1 { font-size: 22px; }
+            .job-layout { grid-template-columns: 1fr; padding: 20px 16px 50px; }
+        }
+    </style>
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+        <nav class="nav-links">
+            <a href="sector1.html#how-it-works">How It Works</a>
+            <a href="sector1.html#internships">Find Internships</a>
+            <a href="sector1.html#companies">Companies</a>
+            <a href="about.html">About Us</a>
+        </nav>
+        <div class="nav-buttons">
+            <a href="login.html"><button class="login">Log In</button></a>
+            <a href="signup.html"><button class="signup">Sign Up</button></a>
+            <button id="darkModeBtn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <div id="detail"></div>
+
+    <footer class="footer">
+        <div class="footer-bottom"><p>© 2026 InternHub. All rights reserved.</p></div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="saved.js"></script>
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="ui.js"></script>
+    <script src="sector1.js"></script>
+    <script src="lang.js"></script>
+    <script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var wantedTitle = params.get("t") || "";
+        var wantedCompany = params.get("c") || "";
+        var host = document.getElementById("detail");
+
+        var allJobs = (typeof jobs !== "undefined") ? jobs : [];
+        var job = allJobs.find(function (j) {
+            return j[0] === wantedTitle && j[1] === wantedCompany;
+        });
+
+        if (!job) {
+            host.innerHTML = '<p class="job-empty">' +
+                (window.IHUI && IHUI.isAR() ? "التدريب ده مش موجود." : "We couldn't find that internship.") +
+                ' <a href="internships.html">' +
+                (window.IHUI && IHUI.isAR() ? "كل التدريبات" : "All Internships") +
+                '</a></p>';
+            return;
+        }
+
+        var title = job[0], company = job[1], short = job[2], field = job[3];
+        var skills = job[4], city = job[5], type = job[6], months = job[7], match = job[8];
+
+        var logo = (typeof logoOf === "function") ? logoOf(company) : "";
+        var t = function (group, value) { return (window.IHUI && IHUI.t) ? IHUI.t(group, value) : value; };
+        var L = function (en, ar) { return (window.IHUI && IHUI.L) ? IHUI.L(en, ar) : en; };
+
+        var logoBox = logo
+            ? '<img src="' + logo + '" alt="' + company + '">'
+            : short;
+
+        host.innerHTML =
+            '<section class="job-hero"><div class="job-hero-inner">' +
+                '<div class="job-logo">' + logoBox + '</div>' +
+                '<div>' +
+                    '<h1>' + title + '</h1>' +
+                    '<p class="job-company">' + company + '</p>' +
+                    '<div class="job-meta">' +
+                        '<span>📍 ' + t("city", city) + '</span>' +
+                        (city === type ? '' : '<span>💼 ' + t("type", type) + '</span>') +
+                        '<span>◷ ' + months + ' ' + L("Months", "شهور") + '</span>' +
+                        '<span>🎯 ' + field + '</span>' +
+                    '</div>' +
+                '</div>' +
+            '</div></section>' +
+            '<main class="job-layout">' +
+                '<div>' +
+                    '<div class="job-card">' +
+                        '<h2>' + L("About the role", "عن التدريب") + '</h2>' +
+                        '<p>' + company + ' ' + L("is looking for a", "بيدور على") + ' ' + title + ' ' +
+                            L("for", "لمدة") + ' ' + months + ' ' + L("months", "شهور") +
+                            ' (' + t("type", type) + ').</p>' +
+                    '</div>' +
+                    '<div class="job-card">' +
+                        '<h2>' + L("Skills you need", "المهارات المطلوبة") + '</h2>' +
+                        '<div class="job-skills">' + skills.split(", ").map(function (s) { return '<span>' + s + '</span>'; }).join("") + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<aside>' +
+                    '<div class="job-card">' +
+                        '<div class="job-match">⭐ ' + match + '% ' + L("Match", "تطابق") + '</div>' +
+                        '<ul class="job-facts">' +
+                            '<li><span>' + L("Location", "المكان") + '</span><b>' + t("city", city) + '</b></li>' +
+                            (city === type ? '' : '<li><span>' + L("Type", "النوع") + '</span><b>' + t("type", type) + '</b></li>') +
+                            '<li><span>' + L("Duration", "المدة") + '</span><b>' + months + ' ' + L("months", "شهور") + '</b></li>' +
+                            '<li><span>' + L("Field", "المجال") + '</span><b>' + field + '</b></li>' +
+                        '</ul>' +
+                        '<button class="job-apply" id="applyBtn" type="button"></button>' +
+                        '<button class="job-save" id="saveBtn" type="button"></button>' +
+                        '<a class="job-back" href="internships.html">' + L("← All Internships", "→ كل التدريبات") + '</a>' +
+                    '</div>' +
+                '</aside>' +
+            '</main>';
+
+        var applyBtn = document.getElementById("applyBtn");
+        var saveBtn = document.getElementById("saveBtn");
+        var key = (typeof jobKey === "function") ? jobKey(title, company) : title + "|" + company;
+
+        function paintApply() {
+            var done = (window.IHUI && IHUI.hasApplied) ? IHUI.hasApplied(title, company) : false;
+            applyBtn.disabled = done;
+            applyBtn.textContent = done ? L("Applied ✓", "تم التقديم ✓") : L("Apply Now", "قدّم دلوقتي");
+        }
+
+        function paintSave() {
+            var saved = (typeof isSaved === "function") ? isSaved(key) : false;
+            saveBtn.textContent = saved ? L("♥ Saved", "♥ محفوظ") : L("♡ Save", "♡ احفظي");
+        }
+
+        applyBtn.addEventListener("click", function () {
+            IHUI.apply({ role: title, company: company, short: short, city: city })
+                .then(function (result) { if (result === "ok") { paintApply(); } });
+        });
+
+        saveBtn.addEventListener("click", function () {
+            if (typeof toggleSaved === "function") { toggleSaved(key); }
+            paintSave();
+        });
+
+        document.addEventListener("ih:lang", function () {
+            paintApply();
+            paintSave();
+        });
+
+        paintApply();
+        paintSave();
+    })();
+    </script>
+    <script src="mobile.js"></script>
+</body>
+</html>

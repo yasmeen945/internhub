@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="ui.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - InternHub</title>
+    <script src="ui.js"></script>
+
+    <link rel="stylesheet" href="notifications.css">
+    <link rel="stylesheet" href="darkmood.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="sector1.html"><img src="logo.png" alt="Intern Hub"></a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin dashboard.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="admin students.html">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="admin companies.html">
+                <span>🏢</span> Companies
+            </a>
+
+            <a href="admin internships.html">
+                <span>💼</span> Internships
+            </a>
+
+            <a href="admin tasks.html">
+                <span>📝</span> Tasks
+            </a>
+
+            <a href="admin reports.html">
+                <span>⚠️</span> Reports
+            </a>
+
+            <a href="admin statistics.html">
+                <span>📈</span> Statistics
+            </a>
+            <a href="sector1.html">
+                <span>🏠</span> Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <span>↪</span>Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Admin</p>
+                <h1>Notifications</h1>
+            </div>
+
+            <div class="admin-profile">
+
+                <button id="darkModeBtn">🌙 Dark Mode</button>
+
+                <a class="notification" href="admin dashboard.html" title="Back to dashboard"> 🔔 </a>
+
+                <div class="admin-avatar"> A </div>
+
+                <div class="admin-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="notif-page">
+
+            <div class="notif-toolbar">
+
+                <div class="notif-tabs">
+                    <button type="button" class="notif-tab active" data-tab="all">
+                        All <span class="tab-count" id="countAll">0</span>
+                    </button>
+                    <button type="button" class="notif-tab" data-tab="unread">
+                        Unread <span class="tab-count" id="countUnread">0</span>
+                    </button>
+                </div>
+
+                <button type="button" class="mark-read-btn" id="markAllPage">Mark all as read</button>
+
+            </div>
+
+            <div class="notif-page-list" id="notifPageList"></div>
+
+            <div class="notif-empty" id="notifEmpty">
+                <div class="notif-empty-ico">🔔</div>
+                <strong>No notifications here</strong>
+                <p>You are all caught up.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+<script src="api.js"></script>
+    <script src="notifications.js"></script>
+<script src="lang.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>
