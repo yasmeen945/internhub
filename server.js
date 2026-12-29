@@ -284,7 +284,7 @@ app.get("/api/bootstrap", auth(true), function (req, res) {
 });
 
 /* ---------- الملفات الثابتة (الواجهة) ---------- */
-app.get("/", function (req, res) { res.redirect("/login.html"); });
+app.get("/", function (req, res) { res.sendFile(path.join(__dirname, "sector1.html")); });
 app.use(express.static(__dirname, { extensions: ["html"], index: false }));
 
 app.use(function (req, res) {
